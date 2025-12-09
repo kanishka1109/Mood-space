@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>MindSense | AI Mood Predictor</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background-color: #667eea;
+        transition: background-color 1s;
+        color: white;
+    }
+
+    .box {
+        background: rgba(0,0,0,0.4);
+        width: 420px;
+        padding: 25px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 0 20px black;
+    }
+
+    textarea {
+        width: 100%;
+        height: 70px;
+        border-radius: 8px;
+        border: none;
+        padding: 10px;
+        font-size: 14px;
+        margin-top: 10px;
+        outline: none;
+    }
+
+    button {
+        margin-top: 15px;
+        padding: 10px 25px;
+        border: none;
+        border-radius: 20px;
+        font-size: 15px;
+        font-weight: bold;
+        cursor: pointer;
+        background: #00f2ea;
+        color: black;
+    }
+
+    button:hover {
+        background: #00d0c8;
+    }
+
+    .result {
+        margin-top: 15px;
+        line-height: 1.6;
+    }
+
+    .history {
+        margin-top: 15px;
+        text-align: left;
+        font-size: 13px;
+        max-height: 120px;
+        overflow-y: auto;
+        background: rgba(255,255,255,0.15);
+        padding: 10px;
+        border-radius: 10px;
+    }
+
+    ul {
+        padding-left: 18px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+    <h1>🧠 MindSense</h1>
+    <p>AI Based Mood Predictor</p>
+
+    <b>Enter your mood / feeling:</b>
+    <textarea id="userText" placeholder="Type how you feel..."></textarea>
+
+    <button onclick="predictMood()">Analyze Mood</button>
+
+    <div class="result" id="result"></div>
+
+    <div class="history">
+        <b>🕒 Mood History</b>
+        <ul id="historyList"></ul>
+    </div>
+</div>
+
+<script>
+/* BACKGROUND COLOR CHANGE EVERY 2 SECONDS */
+const colors = ["#667eea", "#43cea2", "#ff512f", "#11998e", "#8360c3"];
+let index = 0;
+
+setInterval(() => {
+    document.body.style.backgroundColor = colors[index];
+    index = (index + 1) % colors.length;
+}, 2000);
+
+/* MOOD PREDICTION + HISTORY */
+function predictMood() {
+    let text = document.getElementById("userText").value.toLowerCase();
+    let result = document.getElementById("result");
+    let historyList = document.getElementById("historyList");
+    let mood = "";
+
+    if (text.includes("happy") || text.includes("good") || text.includes("great") || text.includes("excited")) {
+        mood = "😊 POSITIVE";
+        result.innerHTML = "<b>Positive Mood</b><br>You're feeling happy and energetic.<br>Keep smiling 🌟";
+    }
+    else if (text.includes("sad") || text.includes("bad") || text.includes("upset") || text.includes("angry")) {
+        mood = "😔 NEGATIVE";
+        result.innerHTML = "<b>Negative Mood</b><br>It's okay to feel low sometimes.<br>Better days are coming 💙";
+    }
+    else if (text.includes("tired") || text.includes("sleepy") || text.includes("exhausted")) {
+        mood = "😴 LOW ENERGY";
+        result.innerHTML = "<b>Low Energy</b><br>You need some rest.<br>Take care of yourself ✨";
+    }
+    else {
+        mood = "🤔 UNKNOWN";
+        result.innerHTML = "<b>Unknown Mood</b><br>Please describe your feeling clearly.";
+    }
+
+    let time = new Date().toLocaleTimeString();
+    let li = document.createElement("li");
+    li.textContent = time + " → " + mood;
+    historyList.prepend(li);
+
+    document.getElementById("userText").value = "";
+}
+</script>
+
+</body>
+</html>
